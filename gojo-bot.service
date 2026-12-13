@@ -1,0 +1,17 @@
+[Unit]
+Description=GOJO Telegram Device Monitor Bot
+After=network.target
+
+[Service]
+Type=simple
+User=gojo
+WorkingDirectory=/opt/gojo_secure_device_monitor
+EnvironmentFile=/opt/gojo_secure_device_monitor/.env
+ExecStart=/opt/gojo_secure_device_monitor/.venv/bin/python -m app.main
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

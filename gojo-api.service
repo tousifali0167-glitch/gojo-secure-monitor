@@ -1,0 +1,17 @@
+[Unit]
+Description=GOJO Device Heartbeat API
+After=network.target
+
+[Service]
+Type=simple
+User=gojo
+WorkingDirectory=/opt/gojo_secure_device_monitor
+EnvironmentFile=/opt/gojo_secure_device_monitor/.env
+ExecStart=/opt/gojo_secure_device_monitor/.venv/bin/uvicorn app.api:app --host 127.0.0.1 --port 8080
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
