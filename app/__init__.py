@@ -1,1 +1,0 @@
-# GOJO application package
